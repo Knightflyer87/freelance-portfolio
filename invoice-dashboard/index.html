@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Ledger</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#192b35;background:#f2f5f4}
+*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:40px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}h1{font-size:30px;margin:0}p{color:#64747a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}.card{background:white;border:1px solid #dce5e2;border-radius:14px;padding:20px;box-shadow:0 4px 15px #152f2910}.amount{font-size:27px;font-weight:700;margin:10px 0 0;color:#176654}
+.panel{background:#fff;border:1px solid #dce5e2;border-radius:14px;padding:20px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}.controls label{display:grid;gap:6px;color:#53666c;font-size:13px}input,select,button{font:inherit;border:1px solid #bccac5;border-radius:8px;padding:10px 12px;background:white}button{background:#176654;color:white;cursor:pointer;border-color:#176654}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #88cfc1;outline-offset:2px}table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid #e4ebe8;padding:13px 10px}th{color:#53666c;font-size:13px}.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff2d4;color:#805900;font-size:12px}.paid{background:#e3f5e9;color:#176544}.scroll{overflow:auto}.num{text-align:right;white-space:nowrap}footer{margin-top:18px;color:#64747a;font-size:13px}@media(max-width:650px){main{padding:20px 12px}.cards{grid-template-columns:1fr}.card{padding:15px}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main>
+<header><div><h1>Invoice Ledger</h1><p>Fictional business overview</p></div><button id="export">Export filtered CSV</button></header>
+<section class="cards" aria-label="Summary">
+<div class="card">Total invoiced<div class="amount" id="total"></div></div>
+<div class="card">Paid<div class="amount" id="paid"></div></div>
+<div class="card">Outstanding<div class="amount" id="due"></div></div>
+</section>
+<section class="panel"><div class="controls">
+<label>Search invoices<input id="search" placeholder="Customer or ID"></label>
+<label>Status<select id="status"><option>All</option><option>Paid</option><option>Pending</option></select></label>
+</div><div class="scroll"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="count" aria-live="polite"></p></section><footer>Sample data · amounts in PKR · summary reflects current filters</footer>
+</main>
+<script>
+const invoices = [
+  {id:'INV-101',customer:'Maple Studio',date:'2026-12-01',status:'Paid',amount:18000},
+  {id:'INV-102',customer:'North Market',date:'2026-12-05',status:'Pending',amount:12500},
+  {id:'INV-103',customer:'Atlas Design',date:'2026-12-08',status:'Paid',amount:7500},
+  {id:'INV-104',customer:'Breeze Cafe',date:'2026-12-12',status:'Pending',amount:9300},
+  {id:'INV-105',customer:'North Market',date:'2026-12-15',status:'Paid',amount:6000}
+];
+const $ = id => document.getElementById(id);
+const currency = n => new Intl.NumberFormat('en-PK',{style:'currency',currency:'PKR',maximumFractionDigits:0}).format(n);
+function filtered(){
+  const query=$('search').value.trim().toLowerCase(), status=$('status').value;
+  return invoices.filter(i=>(status==='All'||i.status===status)&&(i.customer.toLowerCase().includes(query)||i.id.toLowerCase().includes(query)));
+}
+function render(){
+  const items=filtered(), total=items.reduce((a,i)=>a+i.amount,0), paid=items.filter(i=>i.status==='Paid').reduce((a,i)=>a+i.amount,0);
+  $('total').textContent=currency(total); $('paid').textContent=currency(paid); $('due').textContent=currency(total-paid);
+  $('rows').replaceChildren();
+  for(const i of items){
+    const tr=document.createElement('tr');
+    for(const value of [i.id,i.customer,i.date,i.status,currency(i.amount)]){
+      const td=document.createElement('td'); td.textContent=value;
+      if(value===i.status){const tag=document.createElement('span');tag.className='tag'+(i.status==='Paid'?' paid':'');tag.textContent=value;td.replaceChildren(tag);}
+      if(value===currency(i.amount))td.className='num';
+      tr.append(td);
+    }
+    $('rows').append(tr);
+  }
+  $('count').textContent=items.length+' invoice(s)';
+}
+$('search').addEventListener('input',render); $('status').addEventListener('change',render);
+$('export').addEventListener('click',()=>{
+  const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+  const csv=[['invoice','customer','date','status','amount'],...filtered().map(i=>[i.id,i.customer,i.date,i.status,i.amount])].map(row=>row.map(quote).join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');
+  link.href=url;link.download='invoices.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script></body></html>
