@@ -1,14 +1,26 @@
-# Freelance Portfolio
+# Engineering Portfolio
 
-Practical software demonstrations for small-business workflows and junior development tasks. Built as AI-assisted portfolio examples for learning and demonstration; these are not client projects. All included data is fictional.
+A collection of practical machine learning, frontend, and software engineering demonstrations. 
+
+## Featured team project
+
+**[Deepfake Video Detector](https://github.com/Suleman758/ai-project-deepfake-detection)** — academic collaboration with Muhammad Suliman, Talha Kashif and Sarmad Ahmad. The team repository combines OpenCV face detection, ResNet50 feature extraction, XGBoost classification, a Flask API, and a React/TypeScript frontend. The original repository is maintained by Suleman758.
+
+## Interactive demos
+
+| Project | What it demonstrates | Run |
+|---|---|---|
+| [Signal Lab](signal-lab/index.html) | Robust unsupervised anomaly detection (MAD), responsive canvas visualization, CSV import/export | Open HTML in a browser |
+| [Triage Studio](triage-studio/index.html) | Multinomial Naive Bayes classification, normalized class scores, vocabulary inspection and responsive UI | Open HTML in a browser |
+| [Invoice Dashboard](invoice-dashboard/) | Responsive HTML/CSS/JS, filtering, totals and CSV export | Open index.html |
+
+## Software and data projects
 
 | Project | What it demonstrates | Run |
 |---|---|---|
 | [CSV Sales Reporter](csv-sales-reporter/) | Python, data validation, aggregation, CSV export | Python 3.10+ |
-| [Invoice Dashboard](invoice-dashboard/) | Responsive HTML/CSS/JavaScript, filtering, totals, CSV export | Open `index.html` |
-| [Inventory CLI](inventory-cli/) | C++17, file persistence, input validation, stock management | C++17 compiler |
+| [Inventory CLI](inventory-cli/) | C++17, file persistence, input validation | C++17 compiler |
 
-## Skills represented
-Python, C++, HTML, CSS, JavaScript, CSV processing, debugging, data analysis, and documentation.
+## Project notes
 
-See each project's README for instructions and limitations.
+The portfolio demos were created as practice and showcase examples with development assistance, not as previous client engagements. The datasets included with them are illustrative or synthetic. Signal Lab and Triage Studio perform their calculations locally and require no API key. Their algorithms were tested on small deterministic fixtures; the demos are not production-validated systems.
