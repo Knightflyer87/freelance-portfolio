@@ -1,6 +1,8 @@
 # Engineering Portfolio
 
-A collection of practical machine learning, frontend, and software engineering demonstrations. 
+A collection of practical machine learning, frontend, and software engineering demonstrations.
+
+**[Open the live interactive portfolio](https://knightflyer87.github.io/freelance-portfolio/)**
 
 ## Featured team project
 
@@ -10,9 +12,9 @@ A collection of practical machine learning, frontend, and software engineering d
 
 | Project | What it demonstrates | Run |
 |---|---|---|
-| [Signal Lab](signal-lab/index.html) | Robust unsupervised anomaly detection (MAD), responsive canvas visualization, CSV import/export | Open HTML in a browser |
-| [Triage Studio](triage-studio/index.html) | Multinomial Naive Bayes classification, normalized class scores, vocabulary inspection and responsive UI | Open HTML in a browser |
-| [Invoice Dashboard](invoice-dashboard/) | Responsive HTML/CSS/JS, filtering, totals and CSV export | Open index.html |
+| [Signal Lab](https://knightflyer87.github.io/freelance-portfolio/signal-lab/index.html) | Robust unsupervised anomaly detection (MAD), responsive canvas visualization, CSV import/export | Launch live demo |
+| [Triage Studio](https://knightflyer87.github.io/freelance-portfolio/triage-studio/index.html) | Multinomial Naive Bayes classification, normalized class scores, vocabulary inspection and responsive UI | Launch live demo |
+| [Invoice Dashboard](https://knightflyer87.github.io/freelance-portfolio/invoice-dashboard/index.html) | Responsive HTML/CSS/JS, filtering, totals and CSV export | Launch live demo |
 
 ## Software and data projects
 
