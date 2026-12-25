@@ -23,6 +23,6 @@ A collection of practical machine learning, frontend, and software engineering d
 | [CSV Sales Reporter](csv-sales-reporter/) | Python, data validation, aggregation, CSV export | Python 3.10+ |
 | [Inventory CLI](inventory-cli/) | C++17, file persistence, input validation | C++17 compiler |
 
-## Project notes
+| [Airport Priority Queue Simulator](airport-priority-queue/) | C++20, custom binary max-heap, scheduling simulation and file persistence | C++20 compiler |\n\n## Project notes
 
-The portfolio demos were created as practice and showcase examples with development assistance, not as previous client engagements. The datasets included with them are illustrative or synthetic. Signal Lab and Triage Studio perform their calculations locally and require no API key. Their algorithms were tested on small deterministic fixtures; the demos are not production-validated systems.
+The airport simulator is an academic DSA project with a portfolio maintenance revision. The portfolio demos were created as practice and showcase examples with development assistance, not as previous client engagements. The datasets included with them are illustrative or synthetic. Signal Lab and Triage Studio perform their calculations locally and require no API key. Their algorithms were tested on small deterministic fixtures; the demos are not production-validated systems.

@@ -1,0 +1,7 @@
+build/
+cmake-build-*/
+.idea/
+.DS_Store
+airport_queue
+flights.txt
+history.txt
